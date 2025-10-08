@@ -1,0 +1,55 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { BookOpenIcon, ScrollIcon, ShieldIcon, PuzzleIcon } from '../components/icons';
+
+// FIX: Specified that the `icon` prop is a React.ReactElement that accepts a `className` prop to resolve the `React.cloneElement` error.
+const FeatureCard = ({ icon, title, description, to }: { icon: React.ReactElement<{ className?: string }>, title: string, description: string, to: string }) => (
+    <Link to={to} className="bg-yellow-100/70 p-6 rounded-lg border-2 border-amber-600/50 hover:border-amber-700 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+        <div className="text-amber-800 mb-4">
+            {React.cloneElement(icon, { className: 'w-16 h-16' })}
+        </div>
+        <h3 className="text-2xl font-bold text-amber-900 mb-2">{title}</h3>
+        <p className="text-amber-800/90">{description}</p>
+    </Link>
+);
+
+
+const Home = () => {
+    return (
+        <div className="flex flex-col items-center text-center">
+            <h1 className="text-6xl font-extrabold text-amber-900 mb-4">Khám Phá Lịch Sử Việt Nam</h1>
+            <p className="text-2xl text-amber-800 max-w-3xl mx-auto mb-12">
+                Một hành trình tương tác qua các trang sử hào hùng, được thiết kế như một cuốn truyện tranh sống động để truyền cảm hứng học tập và giảng dạy.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-6xl">
+                <FeatureCard 
+                    to="/documents" 
+                    icon={<ScrollIcon />} 
+                    title="Tài Liệu Lịch Sử" 
+                    description="Tìm hiểu về các sự kiện, văn bản và tư liệu quan trọng đã định hình nên đất nước." 
+                />
+                <FeatureCard 
+                    to="/anecdotes" 
+                    icon={<BookOpenIcon />} 
+                    title="Giai Thoại Hấp Dẫn" 
+                    description="Khám phá những câu chuyện bên lề, những giai thoại thú vị về các nhân vật và sự kiện lịch sử." 
+                />
+                <FeatureCard 
+                    to="/heroes" 
+                    icon={<ShieldIcon />} 
+                    title="Anh Hùng Dân Tộc" 
+                    description="Vinh danh những vị anh hùng đã cống hiến và hy sinh vì nền độc lập, tự do của Tổ quốc." 
+                />
+                <FeatureCard 
+                    to="/quiz" 
+                    icon={<PuzzleIcon />} 
+                    title="Thử Thách Kiến Thức" 
+                    description="Kiểm tra hiểu biết của bạn qua những câu đố lịch sử hóc búa và đầy bất ngờ." 
+                />
+            </div>
+        </div>
+    );
+};
+
+export default Home;
